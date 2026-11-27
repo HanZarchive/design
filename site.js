@@ -222,20 +222,21 @@
     return '<section class="sec"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '><h2 class="mono eyebrow"><button type="button" class="fold" aria-expanded="true"><span class="fold-mark" aria-hidden="true"></span>' + esc(b.label) + '</button></h2><div class="sec-body"><div class="sec-inner">' + body + '</div></div></section>';
   }
 
-  // A notice above the project title (page.update in projects.js), e.g. a conference acceptance.
+  // A highlighted notice between the description and the first block (page.update in projects.js), e.g. a conference acceptance.
   function updateBox(u) {
-    var links = (u.links || []).map(function (l) { return '<a class="cta mono" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('');
+    var links = (u.links || []).map(function (l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('');
     return '<aside class="update"><p class="update-label">' + esc(u.label || 'Update') + '</p><p>' + rich(u.text) + '</p>' + (links ? '<p class="update-links">' + links + '</p>' : '') + '</aside>';
   }
 
   function renderProject(p) {
     var sec = (isExp(p) ? D.projects.filter(isExp) : mainProjects()).filter(function (q) { return !q.soon; }), i = sec.indexOf(p), pg = p.page, next = sec[(i + 1) % sec.length];
     var back = isExp(p) ? [L('experiments'), '← All experiments'] : [L('works'), '← All work'];
-    var out = (pg.update ? updateBox(pg.update) : '') + '<h1 class="page-title">' + esc(p.title) + '</h1>' + (pg.lede ? '<p class="page-lede">' + rich(pg.lede) + '</p>' : '');
+    var out = '<h1 class="page-title">' + esc(p.title) + '</h1>' + (pg.lede ? '<p class="page-lede">' + rich(pg.lede) + '</p>' : '');
     var tagCell = p.tags && p.tags.length ? '<div><dt class="mono">Tags</dt><dd><ul class="tags">' + p.tags.map(function (t) { return '<li>#' + esc(t) + '</li>'; }).join('') + '</ul></dd></div>' : '';
     if ((pg.meta && pg.meta.length) || tagCell) out += '<dl class="meta">' + (pg.meta || []).map(function (m) { return '<div><dt class="mono">' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + tagCell + '</dl>';
     if (pg.description) out += String(pg.description).split(/\n\n+/).map(function (t) { return '<p class="page-desc">' + rich(t) + '</p>'; }).join('');
     if (pg.links && pg.links.length) out += '<p class="page-links">' + pg.links.map(function (l) { return String(l[1]).charAt(0) === '@' ? '<a class="cta mono" href="' + L(esc(p.id)) + '" data-scroll="' + esc(l[1].slice(1)) + '">' + esc(l[0]) + ' ↓</a>' : '<a class="cta mono" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</p>';
+    if (pg.update) out += updateBox(pg.update);
     out += (pg.blocks || []).map(block).join('');
     out += '<div class="next mono"><a href="' + back[0] + '">' + back[1] + '</a>' + (next && next !== p ? '<a ' + href(next) + '>Next: ' + esc(next.title) + (next.page ? ' →' : ' ↗') + '</a>' : '') + '</div>';
     document.getElementById('project').innerHTML = out;

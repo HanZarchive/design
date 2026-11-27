@@ -42,9 +42,9 @@
      文字里可以写链接：[显示文字](https://...)
      accent: "#6CCB5F"：项目主题色（主页卡片标题下划线用这个颜色；不写就按默认轮换）
      page.links：描述下方的按钮，[["Try the demo", "https://..."], ...]
-     page.update：（可选）内容页最上方的消息框，比如入选会议：
-                 { label: "Update", text: "一段话，可以 **加粗** 和 [链接](https://...)", links: [["按钮文字", "地址"], ...] }
-                 按钮都在新标签页打开；地址可以是网页，也可以是 assets 里的 PDF
+     page.update：（可选）项目描述和第一张大图之间的高亮消息框，比如入选会议：
+                 { label: "Update", text: "一段话，可以 **加粗** 和 [链接](https://...)", links: [["链接文字", "地址"], ...] }
+                 链接都在新标签页打开；地址可以是网页，也可以是 assets 里的 PDF
      { type: "refs",   label, items: ["Harris (1954)", ...] }
      { type: "image",  label, src: "assets/xxx.jpg", alt, caption }
      { type: "video",  label, src: "assets/xxx.mp4", caption }
