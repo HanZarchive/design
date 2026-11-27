@@ -107,6 +107,7 @@
   }
   function href(p) { return p.page ? 'href="' + L(esc(p.id)) + '"' : 'href="' + esc(p.url || L('works')) + '" target="_blank" rel="noopener"'; }
   function go(p) { return 'Read more…'; }
+  function badge(p) { return p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : ''; }
   var MARKS = ['', 'teal', 'blue'];
   function accent(p) { return p && p.accent ? ' style="--mark:' + esc(p.accent) + '"' : ''; }
 
@@ -130,13 +131,13 @@
       var cats = (p.categories || []), first = cat(cats[0]);
       if (p.featured && !feat) {
         var facts = (p.facts || []).map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('');
-        feat = '<a class="feature"' + accent(p) + ' ' + href(p) + ' data-cats="' + esc(cats.join(' ')) + '"><div class="feature-fig">' + media(p.cover) + '</div><div class="feature-body">' +
+        feat = '<a class="feature"' + accent(p) + ' ' + href(p) + ' data-cats="' + esc(cats.join(' ')) + '"><div class="feature-fig">' + media(p.cover) + '</div><div class="feature-body">' + badge(p) +
           (p.tags && p.tags.length ? '<ul class="tags mono">' + p.tags.map(function (t) { return '<li>#' + esc(t) + '</li>'; }).join('') + '</ul>' : '<div class="card-top"><span class="mono">' + esc(first.short) + '</span></div>') +
           '<h2><span class="u">' + esc(p.title) + '</span></h2><p>' + rich(p.summary) + '</p>' + (facts ? '<ul class="facts mono">' + facts + '</ul>' : '') +
           '<div class="foot"><span class="mono">' + esc(p.date) + '</span><span class="mono cta">' + go(p) + '</span></div></div></a>';
       } else {
         var tag = p.soon ? 'div' : 'a';
-        grid += '<' + tag + ' class="card' + (p.soon ? ' is-soon' : '') + '" data-mark="' + MARKS[i % 3] + '"' + accent(p) + ' data-cats="' + esc(cats.join(' ')) + '"' + (p.soon ? '' : ' ' + href(p)) + '><div class="card-fig">' + media(p.cover) + '</div><div class="card-body">' +
+        grid += '<' + tag + ' class="card' + (p.soon ? ' is-soon' : '') + '" data-mark="' + MARKS[i % 3] + '"' + accent(p) + ' data-cats="' + esc(cats.join(' ')) + '"' + (p.soon ? '' : ' ' + href(p)) + '><div class="card-fig">' + media(p.cover) + '</div><div class="card-body">' + badge(p) +
           '<div class="card-top"><span class="mono">' + esc(first.short) + '</span></div>' +
           '<h3><span class="u">' + esc(p.title) + '</span></h3><p>' + rich(p.summary) + '</p>' +
           '<div class="foot"><span class="mono">' + esc(p.date) + '</span>' + (p.soon ? '<span class="mono soon">Coming soon</span>' : '<span class="mono cta">' + go(p) + '</span>') + '</div></div></' + tag + '>';

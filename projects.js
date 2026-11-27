@@ -14,6 +14,7 @@
      featured    true 表示置顶高亮（只放一个）
      tags        （可选）["Data Visualization", ...]，显示成 #标签；置顶卡片和内容页顶部的 Tags 一栏都用它
      facts       （可选，置顶项目用）[["20", "concepts"], ...]
+     badge       （可选）主页卡片上的紫色小标签，比如 "IEEE VIS 2026 Poster"
      url         没有内容页时，卡片跳转到的外部链接
      soon        true 表示内容还没准备好：卡片不可点，显示 “Coming soon”
      page        （可选）有它就会生成站内内容页，结构见 Lost in Translation
@@ -66,6 +67,7 @@ window.PORTFOLIO = {
       categories: ["dataviz"],
       featured: true,
       tags: ["Data Visualization", "Critical AI Studies", "Computational Art", "Multilingual NLP"],
+      badge: "IEEE VIS 2026 Poster",
       summary: "A data visualization project measuring and rendering the cross-lingual semantic divergence of abstract social value concepts in AI embedding space as branching tree structures.",
       cover: { src: "assets/lit-cover.webp", alt: "Lost in Translation: L-system trees for four languages" },
       page: {
