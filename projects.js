@@ -41,6 +41,9 @@
      文字里可以写链接：[显示文字](https://...)
      accent: "#6CCB5F"：项目主题色（主页卡片标题下划线用这个颜色；不写就按默认轮换）
      page.links：描述下方的按钮，[["Try the demo", "https://..."], ...]
+     page.update：（可选）内容页最上方的消息框，比如入选会议：
+                 { label: "Update", text: "一段话，可以 **加粗** 和 [链接](https://...)", links: [["按钮文字", "地址"], ...] }
+                 按钮都在新标签页打开；地址可以是网页，也可以是 assets 里的 PDF
      { type: "refs",   label, items: ["Harris (1954)", ...] }
      { type: "image",  label, src: "assets/xxx.jpg", alt, caption }
      { type: "video",  label, src: "assets/xxx.mp4", caption }
@@ -66,6 +69,14 @@ window.PORTFOLIO = {
       summary: "A data visualization project measuring and rendering the cross-lingual semantic divergence of abstract social value concepts in AI embedding space as branching tree structures.",
       cover: { src: "assets/lit-cover.webp", alt: "Lost in Translation: L-system trees for four languages" },
       page: {
+        update: {
+          label: "Update",
+          text: "I’m happy to share that my poster on this project, **Lost in Translation: Visualizing Cultural Bias in AI Semantic Space**, has been accepted to IEEE VIS 2026 (VIS Posters).",
+          links: [
+            ["Read the poster (PDF)", "assets/lit-poster-ieeevis2026.pdf"],
+            ["IEEE VIS 2026 program", "https://ieeevis.org/year/2026/program/content/e3032a86-27f1-4067-bee5-6c63d389ab48/"]
+          ]
+        },
         lede: "If you ask an AI what \"Freedom\" means in English, then ask again in Chinese—does it give the same answer?",
         meta: [
           ["Date", "April 2026"],

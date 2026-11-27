@@ -155,6 +155,12 @@ a.card:hover { border-color: var(--ink); }
 .meta dd { margin: 0; font-size: 15px; color: var(--ink); }
 .page-desc { margin: 0 0 40px; color: var(--ink); font-size: 15.5px; line-height: 1.6; }
 .page-desc + .page-desc { margin-top: -28px; }
+.update { margin: 0 0 30px; padding: 14px 18px 16px; border: 1px solid var(--rule); border-left: 3px solid var(--violet); background: var(--ground-raised); }
+.update p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.update .update-label { margin-bottom: 4px; font-family: var(--font-title); font-size: 17px; color: var(--violet-soft); }
+.update .update-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.update .cta { padding: 6px 10px; text-decoration: none; }
+.update .cta:hover { background: var(--ink); color: var(--ground); }
 .page-links { display: flex; flex-wrap: wrap; gap: 10px; margin: -20px 0 40px; }
 .page-links .cta { text-decoration: none; }
 .page-links .cta:hover { background: var(--ink); color: var(--ground); }
