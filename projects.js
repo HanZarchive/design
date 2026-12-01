@@ -146,6 +146,87 @@ window.PORTFOLIO = {
       id: "strange-land-universal",
       title: "Strange Land, Universal",
       date: "Ongoing Project",
+      categories: ["interaction"],
+      tags: ["Computer Vision", "Creative Coding", "Machine-Generated Environments"],
+      accent: "#FF48B0",
+      summary: "A machine that builds streets that do not exist, out of street photos from cities that do.",
+      cover: { src: "assets/slc-cover.webp", alt: "A collage street assembled from São Paulo, Melbourne, Los Angeles and New York: trees, a yellow taxi and parked cars from different places" },
+      page: {
+        lede: "What does a city look like when a machine builds it from pieces of many others?",
+        meta: [
+          ["Progress", "Ongoing Project"],
+          ["Role", "Research, Design, Development"],
+          ["Tools", "Node.js, Mapillary API, SegFormer, LaMa"]
+        ],
+        description: "Strange Land, Universal is an ongoing thesis experiment on machine-generated environments: how a machine sees, sorts and rebuilds a city. It starts from street photos that people around the world have uploaded to Mapillary. A vision model running on my laptop labels every pixel, and the system assembles a new street out of parts of several real ones.\n\nV1 builds the collage. V2 hands its seams to a second model to repair. Every result keeps a record of where each piece came from, so the universal city can always be traced back to the real places it blends together.",
+        links: [["Related: Strange Land, Universal_Press", "https://hanzhang.info/strange-land-universal-press"]],
+        blocks: [
+          { type: "image", src: "assets/slc-cover.webp", alt: "A V1 collage: trees and a parking lot from Los Angeles, a yellow taxi from New York and fragments from São Paulo and Melbourne in one street", caption: "A V1 collage from São Paulo, Melbourne, Los Angeles and New York. 42% of the canvas comes from photos other than the base." },
+          { type: "mixed", label: "V1 / Collage",
+            content: [
+              { big: "V1, Semantic Collage: one street, assembled from four cities" },
+              { p: "Each run picks street photos at random from sixteen search areas around the world, at most one per area. SegFormer, a semantic segmentation model, labels every pixel, and I group its labels into ten urban classes: sky, building, street, vegetation, ground, water, vehicle, person, street objects and terrain." },
+              { imgs: [
+                { src: "assets/slc-v1-city-1.webp", alt: "A street photo from São Paulo at dusk and its class map, mostly sky and buildings", caption: "São Paulo, 2020" },
+                { src: "assets/slc-v1-city-2.webp", alt: "A cyclist on a street in Melbourne and its class map", caption: "Melbourne, 2025" },
+                { src: "assets/slc-v1-city-3.webp", alt: "Trees over a parking lot in Los Angeles and its class map", caption: "Los Angeles, 2017" },
+                { src: "assets/slc-v1-city-4.webp", alt: "A street with a yellow taxi in New York and its class map", caption: "New York, 2025" }
+              ] },
+              { p: "Top: the source photo. Bottom: how the model sees it. Blue is sky, orange is building, gray is street, green is vegetation and red is vehicle." },
+              { p: "One photo becomes the base layout. Regions of the same class from the other photos replace it and are free to shift, and small objects such as cars, people and signs look for a spot on the road or the ground. A collage only counts if at least 40% of the canvas has actually changed; otherwise the system tries again." },
+              { h: "More collages" },
+              { imgs: [
+                { src: "assets/slc-v1-r1.webp", alt: "Collage 1: a cobbled street with cars and traffic cones from Bangkok, Los Angeles, Mexico City and Taipei", caption: "1" },
+                { src: "assets/slc-v1-r2.webp", alt: "Collage 2: pink and white facades from Rome, Paris, Mexico City and São Paulo stacked into one street", caption: "2" },
+                { src: "assets/slc-v1-r3.webp", alt: "Collage 3: a wide road with trees and a white wall from Paris, Los Angeles, Singapore and Tokyo", caption: "3" }
+              ] },
+              { imgs: [
+                { src: "assets/slc-v1-r4.webp", alt: "Collage 4: a shopping street with Chinese signage from Barcelona, Bangkok, Cape Town and Taipei", caption: "4" },
+                { src: "assets/slc-v1-r5.webp", alt: "Collage 5: brick buildings and a white truck from Cape Town, New York, Tokyo and Los Angeles", caption: "5" },
+                { src: "assets/slc-v1-r6.webp", alt: "Collage 6: a pale blue surface spreading over a street from Melbourne, Amsterdam, Tokyo and Los Angeles", caption: "6" }
+              ] }
+            ] },
+          { type: "mixed", label: "V2 / Seam Fusion",
+            content: [
+              { big: "V2, Seam Fusion: a second model repairs the cuts" },
+              { p: "V2 takes a finished V1 collage and asks LaMa, an image inpainting model, to repaint only a band around each seam. Everything outside that band stays exactly as it was, and the system checks this pixel by pixel. The width of the band is adjustable." },
+              { imgs: [
+                { src: "assets/slc-v2-a-before.webp", alt: "Collage 2 before seam fusion", caption: "Before" },
+                { src: "assets/slc-v2-a-seam.webp", alt: "The repaired band around every seam in collage 2, shown in white", caption: "Seam band, 24 px" },
+                { src: "assets/slc-v2-a-after.webp", alt: "Collage 2 after seam fusion: the cut edges are softened", caption: "After" }
+              ] },
+              { imgs: [
+                { src: "assets/slc-v2-b-before.webp", alt: "Collage 3 before seam fusion", caption: "Before" },
+                { src: "assets/slc-v2-b-seam.webp", alt: "The repaired band around every seam in collage 3, shown in white", caption: "Seam band, 12 px" },
+                { src: "assets/slc-v2-b-after.webp", alt: "Collage 3 after seam fusion", caption: "After" }
+              ] },
+              { p: "The seams soften, but the city does not become coherent. Day and night still collide, perspective still breaks, and small signs, people and lettering near a seam can be rewritten by the model. V2 becomes a way to compare where the machine invents content and where it erases detail." }
+            ] },
+          { type: "mixed", label: "Records",
+            content: [
+              { p: "Each result is saved with a JSON record: the source photos, where and when they were taken, who contributed them, the class maps, how far each piece moved and how much of the canvas changed. V2 records also keep the parent collage and the model version, so every piece of a street that does not exist can be traced back to one that does." }
+            ] },
+          { type: "mixed", label: "Related",
+            content: [
+              { p: "The hand-made version of this process became the guide in my Graduate Press series, [Strange Land, Universal_Press](https://hanzhang.info/strange-land-universal-press). Its example city is the V1 collage at the top of this page." }
+            ] },
+          { type: "refs", label: "Sources", items: [
+            "Street photos by Mapillary contributors, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The collages on this page are adaptations of these photos and are shared under the same license.",
+            "Top collage. São Paulo: [marciosampaio](https://www.mapillary.com/app/?pKey=3906383572811607) · Melbourne: [amallama](https://www.mapillary.com/app/?pKey=1261582115430341) · Los Angeles: [mly_la](https://www.mapillary.com/app/?pKey=1680808588786990) · New York: [jlin4529](https://www.mapillary.com/app/?pKey=1370176911341909)",
+            "Collage 1. Bangkok: [ozflor](https://www.mapillary.com/app/?pKey=177149027627403) · Los Angeles: [inlandurbanist](https://www.mapillary.com/app/?pKey=1559019255363039) · Mexico City: [mapeadora](https://www.mapillary.com/app/?pKey=1310053521146850) · Taipei: [shangkuanlc](https://www.mapillary.com/app/?pKey=2908922902720149)",
+            "Collage 2 (also V2, first row). Rome: [richlv](https://www.mapillary.com/app/?pKey=949170179251825) · Paris: [britze](https://www.mapillary.com/app/?pKey=241409787337614) · Mexico City: [mapeadora](https://www.mapillary.com/app/?pKey=28643665738552237) · São Paulo: [ccossio](https://www.mapillary.com/app/?pKey=217592329798634)",
+            "Collage 3 (also V2, second row). Paris: [ywwwes](https://www.mapillary.com/app/?pKey=326965748869257) · Los Angeles: [mly_la](https://www.mapillary.com/app/?pKey=1423224748035101) · Singapore: [raymyat](https://www.mapillary.com/app/?pKey=475670070421444) · Tokyo: [urara222000](https://www.mapillary.com/app/?pKey=1044398872888594)",
+            "Collage 4. Barcelona: [RSTQ](https://www.mapillary.com/app/?pKey=1103259784150782) · Bangkok: [kasetitkml_pipitchai](https://www.mapillary.com/app/?pKey=1832602814095993) · Cape Town: [filipb](https://www.mapillary.com/app/?pKey=1101810934999295) · Taipei: [hcyen](https://www.mapillary.com/app/?pKey=783622453253278)",
+            "Collage 5. Cape Town: [mawutor](https://www.mapillary.com/app/?pKey=1381902063586020) · New York: [bhousel](https://www.mapillary.com/app/?pKey=211074870518904) · Tokyo: [gwalker7](https://www.mapillary.com/app/?pKey=1407509612964333) · Los Angeles: [inlandurbanist](https://www.mapillary.com/app/?pKey=1400972931810431)",
+            "Collage 6. Melbourne: [skillsy](https://www.mapillary.com/app/?pKey=2443192682483796) · Amsterdam: [algirdasc](https://www.mapillary.com/app/?pKey=1180068353895144) · Tokyo: [urara222000](https://www.mapillary.com/app/?pKey=1069734220346847) · Los Angeles: [ekaxi](https://www.mapillary.com/app/?pKey=231928408674745)"
+          ] }
+        ]
+      }
+    },
+    {
+      id: "strange-land-universal-press",
+      title: "Strange Land, Universal_Press",
+      date: "Ongoing Project",
       categories: ["graphic"],
       tags: ["Graphic Design", "Press Publication"],
       accent: "#FF48B0",
@@ -227,7 +308,7 @@ window.PORTFOLIO = {
             content: [
               { big: "Strange Land, Universal: A short guide to creating a universal city" },
               { p: "In the collection, a machine flattened the cities. The guide hands the same act to the reader, to do by hand: collect street photos from different places, find and cut out buildings, trees and signs, assemble them on one base photo, join the lines, step back, and keep a record by giving the new city a name." },
-              { p: "The example city in the guide is built from street photos of São Paulo, Melbourne, Los Angeles and New York, found through Mapillary." },
+              { p: "The example city in the guide is a collage made by the machine version of this process, V1 of my thesis experiment [Strange Land, Universal](https://hanzhang.info/strange-land-universal). It combines street photos of São Paulo, Melbourne, Los Angeles and New York from Mapillary (São Paulo: [marciosampaio](https://www.mapillary.com/app/?pKey=3906383572811607) · Melbourne: [amallama](https://www.mapillary.com/app/?pKey=1261582115430341) · Los Angeles: [mly_la](https://www.mapillary.com/app/?pKey=1680808588786990) · New York: [jlin4529](https://www.mapillary.com/app/?pKey=1370176911341909); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))." },
               { imgs: [
                 { src: "assets/slu-manual-02.webp", alt: "Page 01 Collect: four steps and four street photos from different cities" },
                 { src: "assets/slu-manual-03.webp", alt: "Page 02 Find, Cut: a building, a tree and a sign traced in pink dashed lines and cut out" },
